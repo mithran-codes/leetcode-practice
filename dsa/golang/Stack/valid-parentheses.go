@@ -12,7 +12,6 @@
 	brackets. Open brackets must be closed in the
 	correct order.
 
-
 	Example 1:
 	Input: s = "()"
 	Output: true
@@ -24,7 +23,6 @@
 	Example 3:
 	Input: s = "(]"
 	Output: false
-
 
 	Constraints:
 	1 <= s.length <= 104

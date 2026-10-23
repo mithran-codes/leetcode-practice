@@ -32,11 +32,11 @@ func largestRectangleArea(heights []int) int {
 
     for j, h := range heights {
         start := j
-        sLen := len(stack)
-        for len(stack) > 0 && h < stack[sLen-1][1] {
-            i, topH := stack[sLen-1][0], stack[sLen-1][1]
+        for len(stack) > 0 && h < stack[len(stack)-1][1] {
+            i, topH := stack[len(stack)-1][0], stack[len(stack)-1][1]
             maxRectangle = max(maxRectangle, topH * (j - i))
             start = i
+            stack = stack[:len(stack)-1]
         }
         stack = append(stack, []int{start, h})
     }

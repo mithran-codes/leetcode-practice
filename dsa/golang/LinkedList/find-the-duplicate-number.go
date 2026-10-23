@@ -1,12 +1,19 @@
 /*
+
     287. Find the Duplicate Number
-    Given an array of integers nums containing n + 1 integers where each integer
-    is in the range [1, n] inclusive.
 
-    There is only one repeated number in nums, return this repeated number.
+    Given an array of integers nums
+    containing n + 1 integers where
+    each integer is in the range
+    [1, n] inclusive.
 
-    You must solve the problem without modifying the array nums and using only
-    constant extra space.
+    There is only one repeated number
+    in nums, return this repeated
+    number.
+
+    You must solve the problem without
+    modifying the array nums and using
+    only constant extra space.
 
     Example 1:
     Input: nums = [1,3,4,2,2]
@@ -24,33 +31,40 @@
     1 <= n <= 105
     nums.length == n + 1
     1 <= nums[i] <= n
-    All the integers in nums appear only once except for precisely one integer
-    which appears two or more times.
+    All the integers in nums appear
+    only once except for precisely one
+    integer which appears two or more
+    times.
 
     Follow up:
+    How can we prove that at least one
+    duplicate number must exist in nums?
+    Can you solve the problem in linear
+    runtime complexity?
 
-    How can we prove that at least one duplicate number must exist in nums?
-    Can you solve the problem in linear runtime complexity?
 */
 
 func findDuplicate(nums []int) int {
-    s1, f := nums[0], nums[0]
+    s, f := 0, 0
 
+    // First find the intersection
+    // of fast & slow pointers
     for {
-        s1 = nums[s1]
+        s = nums[s]
         f = nums[nums[f]]
-        if s1 == f {
+        if s == f {
             break
         }
     }
 
-    s2 := nums[0]
+    // The intesection of both tortoise
+    // ptrs will be the start of the loop
+    t1, t2 := 0, s
 
-    for s1 != s2 {
-        s1 = nums[s1]
-        s2 = nums[s2]
+    for t1 != t2 {
+        t1 = nums[t1]
+        t2 = nums[t2]
     }
 
-    return s1
-
+    return t1
 }

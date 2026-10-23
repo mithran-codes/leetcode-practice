@@ -105,6 +105,47 @@ func trap(height []int) int {
     return water
 }
 
+// func trap(height []int) int {
+//     l, r := 0, len(height) - 1
+
+//     maxL, maxR := 0, 0
+//     trapped := 0
+//     for l <= r {
+//         maxL = max(maxL, height[l])
+//         maxR = max(maxR, height[r])
+//         if maxL < maxR {
+//             trapped += maxL - height[l]
+//             l++
+//         } else {
+//             trapped += maxR - height[r]
+//             r--
+//         }
+//     }
+
+//     return trapped
+// }
+
+
+func trap(height []int) int {
+    l, r := 0, len(height) - 1
+
+    maxL, maxR := 0, 0
+    trapped := 0
+    for l <= r {
+        if maxL < maxR {
+            trapped += max(0, maxL - height[l])
+            maxL = max(maxL, height[l])
+            l++
+        } else {
+            trapped += max(0, maxR - height[r])
+            maxR = max(maxR, height[r])
+            r--
+        }
+    }
+
+    return trapped
+}
+
 
 func main() {
     fmt.Println(trap([]int{0,1,0,2,1,0,1,3,2,1,2,1}))

@@ -96,54 +96,94 @@ package main
 // }
 
 
+// func isValidSudoku(board [][]byte) bool {
+//     rows, cols := len(board), len(board[0])
+
+//     visitRows := make([]map[int]struct{}, rows) // S: O(r*c)
+//     visitCols := make([]map[int]struct{}, cols) // S: O(r*c)
+//     visitSquares := make([]map[int]struct{}, 9) // S: O(9)
+
+//     for r := range rows {   // T: O(r)
+//         visitRows[r] = map[int]struct{}{}
+//     }
+//     for c := range cols {   // T: O(c)
+//         visitCols[c] = map[int]struct{}{}
+//     }
+//     for i := range 9 {      // T: O(9)
+//         visitSquares[i] = map[int]struct{}{}
+//     }
+
+//     for r := range rows {                   // T: O(r * c)
+//         for c := range cols {
+
+//             if board[r][c] != '.' {
+//                 element := int(board[r][c])
+
+//                 _, visited := visitRows[r][element]
+//                 if visited {
+//                     return false
+//                 }
+//                 visitRows[r][element] = struct{}{}
+
+//                 _, visited = visitCols[c][element]
+//                 if visited {
+//                     return false
+//                 }
+//                 visitCols[c][element] = struct{}{}
+
+//                 key := (r / 3) * 3 + (c / 3)
+//                 _, visited = visitSquares[key][element]
+//                 if visited {
+//                     return false
+//                 }
+//                 visitSquares[key][element] = struct{}{}
+//             }
+
+//         }
+//     }
+
+//     return true
+
+// }
+
 func isValidSudoku(board [][]byte) bool {
-    rows, cols := len(board), len(board[0])
+    rowSet := make([]map[int]struct{}, 9)
+    colSet := make([]map[int]struct{}, 9)
+    sqSet := map[[2]int]map[int]struct{}{}
 
-    visitRows := make([]map[int]struct{}, rows) // S: O(r*c)
-    visitCols := make([]map[int]struct{}, cols) // S: O(r*c)
-    visitSquares := make([]map[int]struct{}, 9) // S: O(9)
-
-    for r := range rows {   // T: O(r)
-        visitRows[r] = map[int]struct{}{}
-    }
-    for c := range cols {   // T: O(c)
-        visitCols[c] = map[int]struct{}{}
-    }
-    for i := range 9 {      // T: O(9)
-        visitSquares[i] = map[int]struct{}{}
+    for i := range 9 {
+        rowSet[i] = map[int]struct{}{}
+        colSet[i] = map[int]struct{}{}
     }
 
-    for r := range rows {                   // T: O(r * c)
-        for c := range cols {
+    for r := range 9 {
+        for c := range 9 {
+            val := board[r][c]
+            if val == '.' { continue }
 
-            if board[r][c] != '.' {
-                element := int(board[r][c])
-
-                _, visited := visitRows[r][element]
-                if visited {
-                    return false
-                }
-                visitRows[r][element] = struct{}{}
-
-                _, visited = visitCols[c][element]
-                if visited {
-                    return false
-                }
-                visitCols[c][element] = struct{}{}
-
-                key := (r / 3) * 3 + (c / 3)
-                _, visited = visitSquares[key][element]
-                if visited {
-                    return false
-                }
-                visitSquares[key][element] = struct{}{}
+            iVal := int(val)
+            if _, exists := rowSet[r][iVal]; exists {
+                return false
             }
+            rowSet[r][iVal] = struct{}{}
 
+            if _, exists := colSet[c][iVal]; exists {
+                return false
+            }
+            colSet[c][iVal] = struct{}{}
+
+            square := [2]int{(r / 3), (c / 3)}
+            if sqSet[square] == nil {
+                sqSet[square] = map[int]struct{}{}
+            }
+            if _, exists := sqSet[square][iVal]; exists {
+                return false
+            }
+            sqSet[square][iVal] = struct{}{}
         }
     }
 
     return true
-
 }
 
 

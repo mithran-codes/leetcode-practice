@@ -1,18 +1,27 @@
 /*
 	875. Koko Eating Bananas
 
-	Koko loves to eat bananas. There are n piles of bananas, the ith pile has
-	piles[i] bananas. The guards have gone and will come back in h hours.
+	Koko loves to eat bananas.
+	There are n piles of bananas,
+	the ith pile has piles[i] bananas.
+	The guards have gone and will
+	come back in h hours.
 
-	Koko can decide her bananas-per-hour eating speed of k. Each hour, she
-	chooses some pile of bananas and eats k bananas from that pile.
-	If the pile has less than k bananas, she eats all of them instead and will
-	not eat any more bananas during this hour.
+	Koko can decide her bananas-per-hour
+	eating speed of k. Each hour, she
+	chooses some pile of bananas and
+	eats k bananas from that pile.
+	If the pile has less than k bananas,
+	she eats all of them instead and will
+	not eat any more bananas during this
+	hour.
 
-	Koko likes to eat slowly but still wants to finish eating all the bananas
+	Koko likes to eat slowly but still
+	wants to finish eating all the bananas
 	before the guards return.
 
-	Return the minimum integer k such that she can eat all the bananas within
+	Return the minimum integer k such that
+	she can eat all the bananas within
 	h hours.
 
 	Example 1:
@@ -57,35 +66,63 @@
 // }
 
 
+// func minEatingSpeed(piles []int, h int) int {
+
+//     l, r := 0, slices.Max(piles) + 1
+
+//     for l + 1 != r {
+//         m := l + (r - l) / 2
+
+//         if canEat(m, piles, h) {
+//             r = m
+//         } else {
+//             l = m
+//         }
+//     }
+
+//     return r
+
+// }
+
+// func canEat(m int, piles []int, h int) bool {
+//     tick := 0
+//     for _, p := range piles {
+//         tick += p / m
+//         if p % m > 0 {
+//             tick++
+//         }
+//     }
+
+//     return tick <= h
+// }
+
+
 func minEatingSpeed(piles []int, h int) int {
+    eat := func(k int) int {
+        hours := 0
+        for _, p := range piles {
+            hours += p / k
+            if (p % k) > 0 {
+                hours++
+            }
+        }
+        return hours
+    }
 
-    l, r := 0, slices.Max(piles) + 1
-
+    maxK := slices.Max(piles)
+    l, r := -1, maxK + 1
     for l + 1 != r {
-        m := l + (r - l) / 2
-
-        if canEat(m, piles, h) {
-            r = m
+        k := l + (r - l) / 2
+        if k == 0 || eat(k) > h {
+            l = k
         } else {
-            l = m
+            r = k
         }
     }
 
     return r
-
 }
 
-func canEat(m int, piles []int, h int) bool {
-    tick := 0
-    for _, p := range piles {
-        tick += p / m
-        if p % m > 0 {
-            tick++
-        }
-    }
-
-    return tick <= h
-}
 
 func main() {
 	fmt.Println(search([]int{3,6,7,11}, 8))
