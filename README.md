@@ -174,7 +174,7 @@ go run dsa/golang/ArraysHashing/two-sum.go
 
 <div align="center">
 
-**Let's connect:** [LeetCode](https://leetcode.com/u/mithran77/) · [GitHub](https://github.com/mithran77)
+**Let's connect:** [LeetCode](https://leetcode.com/u/mithran77/) · [GitHub](https://github.com/mithran-codes)
 
 ⭐ If you find this repo useful for your own prep, consider giving it a star!
 
