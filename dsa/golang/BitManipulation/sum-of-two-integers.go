@@ -32,3 +32,18 @@ func getSum(a int, b int) int {
     return sum
 }
 
+func getSum(a int, b int) int {
+    var sum, ans, carry int
+
+    for i := range bits.UintSize {
+        aBit := (a >> i) & 1
+        bBit := (b >> i) & 1
+        sum = aBit ^ bBit ^ carry
+
+        ans = ans | sum << i
+        // carry = (aBit & bBit) | ((aBit ^ bBit) & carry)
+        carry = (aBit & bBit) | (aBit & carry) | (bBit & carry)
+    }
+
+    return ans
+}

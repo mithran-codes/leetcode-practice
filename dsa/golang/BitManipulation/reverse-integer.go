@@ -39,11 +39,11 @@ func reverse(x int) int {
         digit := x % 10
         x = x / 10
 
-        if reversed < (minInt / 10) || (reversed <= (minInt / 10) && digit < (minInt % 10)) {
+        if reversed < (minInt / 10) || (reversed == (minInt / 10) && digit < (minInt % 10)) {
             return 0
         }
 
-        if reversed > (maxInt / 10) || (reversed >= (maxInt / 10) && digit > (maxInt % 10)) {
+        if reversed > (maxInt / 10) || (reversed == (maxInt / 10) && digit > (maxInt % 10)) {
             return 0
         }
 
@@ -63,7 +63,7 @@ func reverse(x int) int {
         x = x / 10
     }
 
-    if reversed < -(1 << 31) || reversed > (1 << 31) - 1{
+    if reversed < -(1 << 31) || reversed > (1 << 31) - 1 {
         return 0
     }
 

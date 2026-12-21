@@ -81,10 +81,10 @@ func Constructor() DetectSquares {
 }
 
 func (d *DetectSquares) Add(point []int)  {
-    cord := [2]int{}
-    for i, n := range point {
-        cord[i] = n
-    }
+    cord := [2]int{point[0], point[1]}
+    // for i, n := range point {
+    //     cord[i] = n
+    // }
     d.points[cord]++
 }
 

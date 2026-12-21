@@ -44,19 +44,30 @@
     0 <= nums[i] <= n
     All the numbers of nums are unique.
 
-
     Follow up: Could you implement a solution
     using only O(1) extra space complexity and
     O(n) runtime complexity?
 
 */
 
-func missingNumber(nums []int) int {
-    n := len(nums)
-    missing := n
+// func missingNumber(nums []int) int {
+//     n := len(nums)
+//     missing := n
 
-    for i := range n {
-        missing ^= i ^ nums[i]
+//     for i := range n {
+//         missing ^= i ^ nums[i]
+//     }
+//     return missing
+// }
+
+
+func missingNumber(nums []int) int {
+    sum, total := 0, 0
+    for i := 0; i < len(nums); i++ {
+        total += i
+        sum += nums[i]
     }
-    return missing
+    total += len(nums)
+
+    return total - sum
 }
