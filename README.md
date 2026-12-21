@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white)](dsa/python)
 [![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)](dsa/golang)
 [![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](sql/mysql)
-[![LeetCode](https://img.shields.io/badge/LeetCode-mithran77-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/mithran77/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-mithran--codes-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/mithran-codes/)
 
 ![Problems](https://img.shields.io/badge/DSA_problems-200%2B-success?style=flat-square)
 ![Solutions](https://img.shields.io/badge/solution_files-330%2B-blue?style=flat-square)
@@ -174,7 +174,7 @@ go run dsa/golang/ArraysHashing/two-sum.go
 
 <div align="center">
 
-**Let's connect:** [LeetCode](https://leetcode.com/u/mithran77/) · [GitHub](https://github.com/mithran-codes)
+**Let's connect:** [LeetCode](https://leetcode.com/u/mithran-codes/) · [GitHub](https://github.com/mithran-codes)
 
 ⭐ If you find this repo useful for your own prep, consider giving it a star!
 
